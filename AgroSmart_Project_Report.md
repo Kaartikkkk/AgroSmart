@@ -325,7 +325,7 @@ AgroSmart follows a **3-tier distributed microservice architecture**:
 | AI Server (Flask) | 5001 | Gunicorn (2 workers, 120s timeout) | `gunicorn -c gunicorn_config.py api.app:app` |
 | PostgreSQL + PostGIS | 5432 | PostgreSQL 18+ | System service |
 
-A unified launcher script ([app.py](file:///Users/kartik/Documents/Projects/AGRO/app.py)) starts all three servers simultaneously using `subprocess.Popen` with health monitoring and graceful shutdown on `Ctrl+C`.
+A unified launcher script ([app.py](./app.py)) starts all three servers simultaneously using `subprocess.Popen` with health monitoring and graceful shutdown on `Ctrl+C`.
 
 ---
 
@@ -623,7 +623,7 @@ AgroSmart uses **React Context API** for global state management, avoiding the c
 
 ### Routing Structure
 
-All routes are defined in [AppRoutes.jsx](file:///Users/kartik/Documents/Projects/AGRO/client/src/routes/AppRoutes.jsx):
+All routes are defined in [AppRoutes.jsx](./client/src/routes/AppRoutes.jsx):
 
 | Route | Component | Auth Required | Description |
 |:---|:---|:---:|:---|
@@ -647,7 +647,7 @@ All routes are defined in [AppRoutes.jsx](file:///Users/kartik/Documents/Project
 
 ### API Communication Layer
 
-The frontend communicates with the backend through a centralized Axios instance configured in [api.service.js](file:///Users/kartik/Documents/Projects/AGRO/client/src/services/api.service.js). This instance:
+The frontend communicates with the backend through a centralized Axios instance configured in [api.service.js](./client/src/services/api.service.js). This instance:
 
 - Sets `baseURL` to `http://localhost:5000/api`
 - Injects the JWT `Bearer` token via a request interceptor
@@ -910,7 +910,7 @@ Farm Context (plot, weather, rotation, scans)
 **Purpose**: Generate personalized, context-aware farming recommendations using Google Gemini 2.5 Flash based on the farmer's specific plot data, weather conditions, crop rotation history, and recent disease issues.
 
 **Technical Implementation**:
-- The [recommendationPrompt.js](file:///Users/kartik/Documents/Projects/AGRO/server/src/prompts/recommendationPrompt.js) constructs a detailed prompt including: plot name, size, location, soil type, land type, current crop, growth stage, days since sowing, days until harvest, previous crop, irrigation source, current weather (temp, humidity, wind), 5-day forecast, crop rotation history, and recent disease scans.
+- The [recommendationPrompt.js](./server/src/prompts/recommendationPrompt.js) constructs a detailed prompt including: plot name, size, location, soil type, land type, current crop, growth stage, days since sowing, days until harvest, previous crop, irrigation source, current weather (temp, humidity, wind), 5-day forecast, crop rotation history, and recent disease scans.
 - The prompt instructs Gemini to output a **strict JSON structure** with: `summary`, `priority`, 4–6 `recommendations` (each with category, title, description, urgency, icon), `next_crop_suggestion`, and `weather_impact`.
 - **Fallback chain**: Gemini 2.5 Flash → Gemini 2.5 Flash Lite (on 429/quota) → Retry with stricter prompt → Hardcoded fallback recommendations.
 - Recommendations are persisted in the `AIRecommendation` model with `expires_at`, `is_dismissed`, `dismissed_indices`, and `refresh_timestamps` fields for caching and UX.
@@ -929,11 +929,11 @@ Farm Context (plot, weather, rotation, scans)
 **Purpose**: An AI-powered conversational farming assistant that answers questions about irrigation, pest control, fertilizers, crop rotation, weather, and general agriculture — with bilingual (English/Hindi) support.
 
 **Technical Implementation**:
-- The [chatbotPrompt.js](file:///Users/kartik/Documents/Projects/AGRO/server/src/prompts/chatbotPrompt.js) builds a system instruction including: user location, active crop, growth stage, current weather, soil type, and language preference.
+- The [chatbotPrompt.js](./server/src/prompts/chatbotPrompt.js) builds a system instruction including: user location, active crop, growth stage, current weather, soil type, and language preference.
 - The system prompt instructs AgroBot to: give practical actionable advice for Indian farming, use simple language, reference local conditions, suggest using Disease Detection/Mandi Prices features when relevant, keep responses concise (3–5 sentences), and recommend local KVK contact for uncertain queries.
 - **Suggestion parsing**: The prompt appends a directive asking Gemini to include `[[Suggestions: suggestion 1 | suggestion 2]]` at the end. The backend parses this with regex and returns both the reply and two contextual follow-up suggestions.
 - **Chat history**: The `ChatHistory` model stores all user and model messages per user, per farm. History is sent to Gemini as conversation context for multi-turn coherence.
-- **Offline fallback**: If Gemini fails, [gemini.service.js](file:///Users/kartik/Documents/Projects/AGRO/server/src/services/gemini.service.js) contains a comprehensive `getOfflineChatbotResponse()` function with pattern-matched responses for: crops/rotation, water/irrigation, pests/diseases, fertilizers, and weather — in both English and Hindi.
+- **Offline fallback**: If Gemini fails, [gemini.service.js](./server/src/services/gemini.service.js) contains a comprehensive `getOfflineChatbotResponse()` function with pattern-matched responses for: crops/rotation, water/irrigation, pests/diseases, fertilizers, and weather — in both English and Hindi.
 
 ---
 
@@ -1295,7 +1295,7 @@ The `migrations/` directory exists for version-controlled schema changes in prod
 
 ### Data Augmentation Techniques (Training Only)
 
-Implemented in [data_loader.py](file:///Users/kartik/Documents/Projects/AGRO/ai/utils/data_loader.py) using Keras layers:
+Implemented in [data_loader.py](./ai/utils/data_loader.py) using Keras layers:
 
 | Augmentation | Implementation | Parameters |
 |:---|:---|:---|
@@ -1309,7 +1309,7 @@ Implemented in [data_loader.py](file:///Users/kartik/Documents/Projects/AGRO/ai/
 
 ### Synthetic Symptom Text Generation
 
-The [preprocess.py](file:///Users/kartik/Documents/Projects/AGRO/ai/utils/preprocess.py) generates 500 synthetic symptom sentences using:
+The [preprocess.py](./ai/utils/preprocess.py) generates 500 synthetic symptom sentences using:
 - **38 disease-specific keyword sets** (3 keywords per class describing visual symptoms)
 - **6 template sentences** (e.g., "The plant exhibits {}.", "Leaves show symptoms of {}.")
 - **Keras Tokenizer** fitted on the corpus with `vocab_size=5000` and `<OOV>` token, serialized to `tokenizer.pkl`
@@ -1320,7 +1320,7 @@ The [preprocess.py](file:///Users/kartik/Documents/Projects/AGRO/ai/utils/prepro
 
 ### Multimodal Model (EfficientNetB3 + BiLSTM)
 
-Defined in [model.py](file:///Users/kartik/Documents/Projects/AGRO/ai/model.py):
+Defined in [model.py](./ai/model.py):
 
 ```
 IMAGE BRANCH:
@@ -1391,7 +1391,7 @@ Used in the actual 3-phase training pipeline. Identical to the image branch + fu
 
 ### 3-Phase Training Pipeline
 
-Defined in [train.py](file:///Users/kartik/Documents/Projects/AGRO/ai/train.py):
+Defined in [train.py](./ai/train.py):
 
 **Phase 1: Frozen Base (PlantVillage)**
 - **Strategy**: Freeze all EfficientNetB3 layers; train only the projection and classification heads
@@ -1444,7 +1444,7 @@ Computed via `sklearn.compute_class_weight('balanced')` on the training set to h
 
 ## 10.4 Evaluation
 
-Defined in [evaluate.py](file:///Users/kartik/Documents/Projects/AGRO/ai/evaluate.py):
+Defined in [evaluate.py](./ai/evaluate.py):
 
 ### Multi-Split Evaluation Pipeline
 
@@ -1472,7 +1472,7 @@ The model is evaluated on **3 independent test datasets**:
 
 ## 10.5 Grad-CAM Explainability
 
-Implemented in [gradcam.py](file:///Users/kartik/Documents/Projects/AGRO/ai/utils/gradcam.py):
+Implemented in [gradcam.py](./ai/utils/gradcam.py):
 
 ### What Grad-CAM Is
 
@@ -1498,7 +1498,7 @@ Indian farmers are understandably skeptical of AI-generated diagnoses. A model t
 
 ## 10.6 SHAP Explainability
 
-Implemented in [shap_explainer.py](file:///Users/kartik/Documents/Projects/AGRO/ai/utils/shap_explainer.py):
+Implemented in [shap_explainer.py](./ai/utils/shap_explainer.py):
 
 - **SHAP DeepExplainer**: Uses 10 background images from the test set as the reference distribution. Computes Shapley values for each pixel, showing which pixels contribute positively or negatively to each class prediction.
 - **Subprocess Isolation**: SHAP's DeepExplainer modifies TensorFlow's gradient registry, which can conflict with Grad-CAM. To prevent this, SHAP runs in an isolated subprocess via `subprocess.run([sys.executable, __file__, "--only-shap"])`.
@@ -1508,7 +1508,7 @@ Implemented in [shap_explainer.py](file:///Users/kartik/Documents/Projects/AGRO/
 
 ## 10.7 TFLite Conversion
 
-Implemented in [convert_tflite.py](file:///Users/kartik/Documents/Projects/AGRO/ai/convert_tflite.py):
+Implemented in [convert_tflite.py](./ai/convert_tflite.py):
 
 ### Float32 Conversion
 - Standard `tf.lite.TFLiteConverter.from_keras_model()` with `SELECT_TF_OPS` for LSTM/Embedding compatibility.
@@ -1526,7 +1526,7 @@ Implemented in [convert_tflite.py](file:///Users/kartik/Documents/Projects/AGRO/
 
 ## 10.8 Hyperparameter Tuning (Optuna)
 
-Implemented in [optuna_tuning.py](file:///Users/kartik/Documents/Projects/AGRO/ai/optuna_tuning.py):
+Implemented in [optuna_tuning.py](./ai/optuna_tuning.py):
 
 ### Search Space
 
@@ -1645,11 +1645,11 @@ All REST API endpoints were manually tested using Postman with saved request col
 
 ## 14.2 Flask Integration Test
 
-[test_flask_predict.py](file:///Users/kartik/Documents/Projects/AGRO/ai/test_flask_predict.py) sends a sample leaf image to the Flask `/predict` endpoint and validates the response structure.
+[test_flask_predict.py](./ai/test_flask_predict.py) sends a sample leaf image to the Flask `/predict` endpoint and validates the response structure.
 
 ## 14.3 Model Evaluation Testing
 
-The [evaluate.py](file:///Users/kartik/Documents/Projects/AGRO/ai/evaluate.py) pipeline provides comprehensive model evaluation across 3 datasets with:
+The [evaluate.py](./ai/evaluate.py) pipeline provides comprehensive model evaluation across 3 datasets with:
 - Per-class precision, recall, F1-score
 - Confusion matrix heatmaps
 - ROC curves with per-class AUC
@@ -1657,7 +1657,7 @@ The [evaluate.py](file:///Users/kartik/Documents/Projects/AGRO/ai/evaluate.py) p
 
 ## 14.4 TFLite Comparison Testing
 
-[convert_tflite.py](file:///Users/kartik/Documents/Projects/AGRO/ai/convert_tflite.py) compares Keras vs. Float32 TFLite vs. INT8 TFLite:
+[convert_tflite.py](./ai/convert_tflite.py) compares Keras vs. Float32 TFLite vs. INT8 TFLite:
 - Prediction agreement (same class predicted across all 3)
 - Confidence divergence
 - Latency comparison (ms per inference)
@@ -1792,8 +1792,8 @@ MANDI_API_KEY=your_data_gov_in_api_key
 ### Option A: Unified Launcher
 ```bash
 # 1. Clone and configure
-git clone <repository_url>
-cd AGRO
+git clone https://github.com/Kaartikkkk/AgroSmart.git
+cd AgroSmart
 cp .env.example .env
 cp server/.env.example server/.env
 # Edit both .env files with your credentials
@@ -1841,7 +1841,7 @@ npm run dev
 ## 18.3 Complete Folder Structure
 
 ```
-AGRO/
+AgroSmart/
 ├── app.py                           # Unified launcher (starts all 3 servers)
 ├── inference.py                     # Standalone precision agriculture AI engine
 ├── .env.example                     # Root env template

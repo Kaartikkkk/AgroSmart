@@ -13,7 +13,7 @@ This directory contains the structural definitions and setup guides for the **Ag
 2. **Create the local database**:
    - `psql -U postgres -c "CREATE DATABASE agrosmart;"`
 3. **Configure the Environment**:
-   - Update `agrosmart-backend/.env` with your credentials:
+   - Update `server/.env` with your credentials:
      ```env
      DB_NAME=agrosmart
      DB_USER=your_username
