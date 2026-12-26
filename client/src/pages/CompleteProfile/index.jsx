@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useFarm } from '../../context/FarmContext';
 import { useNavigate, Link, useLocation, useParams } from 'react-router-dom';
+import heroBg from '../../assets/images/hero-bg.jpg';
 import { 
   Briefcase, 
   Maximize2, 
@@ -468,7 +469,7 @@ const CompleteProfile = () => {
       
       {/* Left Panel - Progress & Info */}
       <div className="hidden lg:flex w-[35%] relative bg-[#1E3F2B] overflow-hidden flex-col p-12">
-        <div className="absolute inset-0 z-0 bg-cover bg-center mix-blend-overlay opacity-40 blur-sm scale-105" style={{ backgroundImage: 'url("/src/assets/images/hero-bg.jpg")' }} />
+        <div className="absolute inset-0 z-0 bg-cover bg-center mix-blend-overlay opacity-40 blur-sm scale-105" style={{ backgroundImage: `url(${heroBg})` }} />
         <div className="absolute inset-0 bg-gradient-to-t from-[#112619] via-[#1E3F2B]/90 to-[#1E3F2B]/50 z-10" />
 
         <div className="relative z-20 flex flex-col h-full">

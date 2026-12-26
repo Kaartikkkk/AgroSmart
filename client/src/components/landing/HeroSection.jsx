@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useFarm } from '../../context/FarmContext';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, ChevronDown, Leaf, Sprout, Wind } from 'lucide-react';
+import heroBg from '../../assets/images/hero-bg.jpg';
 
 const HeroSection = () => {
   const { t } = useFarm();
@@ -13,7 +14,7 @@ const HeroSection = () => {
       {/* Background Layer with Parallax */}
       <motion.div 
         className="absolute inset-0 z-0 bg-cover bg-center brightness-[0.4]"
-        style={{ backgroundImage: 'url("/src/assets/images/hero-bg.jpg")' }}
+        style={{ backgroundImage: `url(${heroBg})` }}
         initial={{ scale: 1.2, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 3, ease: "easeOut" }}

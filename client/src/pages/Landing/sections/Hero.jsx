@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { Leaf, ArrowRight, ChevronDown } from 'lucide-react';
 import { useAuth } from '../../../context/AuthContext';
+import heroBg from '../../../assets/images/hero-bg.jpg';
 
 const Hero = () => {
   const navigate = useNavigate();
@@ -22,7 +23,7 @@ const Hero = () => {
       {/* Background Layer with Zoom-out on mount */}
       <motion.div 
         className="absolute inset-0 z-0 bg-cover bg-center brightness-[0.55]"
-        style={{ backgroundImage: 'url("/src/assets/images/hero-bg.jpg")' }}
+        style={{ backgroundImage: `url(${heroBg})` }}
         initial={{ scale: 1.15, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 1.8, ease: "easeOut" }}
